@@ -55,7 +55,8 @@
 
   .td-sidebar-link {
     color: var(--tg-muted);
-    padding: .4rem .55rem;
+    padding: .4rem .75rem;
+    padding-inline-start: .8rem !important;
     border-radius: .38rem;
     font-size: .875rem;
     line-height: 1.42;
