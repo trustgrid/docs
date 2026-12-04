@@ -1,0 +1,86 @@
+.tg-docs .td-content div.code-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-block: 1rem;
+  border: 1px solid var(--tg-border);
+  border-radius: .55rem;
+  background: var(--tg-paper);
+
+  > pre {
+    grid-row: 2;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: .85rem 1rem;
+    overflow: auto;
+    border: 0;
+    border-radius: 0 0 .55rem .55rem;
+    background-color: var(--tg-white);
+  }
+
+  > .toolbar {
+    grid-row: 1;
+    position: static;
+    opacity: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: .4rem;
+    padding: .3rem .5rem;
+    border-bottom: 1px solid var(--tg-border);
+
+    &::before {
+      content: "Code";
+      margin-inline: .45rem auto;
+      color: var(--tg-muted);
+      font: 600 .68rem/1.1 var(--tg-mono);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+  }
+
+  > .toolbar > .toolbar-item > .copy-to-clipboard-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    min-height: 2rem;
+    padding: .3rem .6rem;
+    border: 1px solid var(--tg-border);
+    border-radius: .38rem;
+    background: var(--tg-white);
+    color: var(--tg-ink);
+    box-shadow: none;
+    cursor: pointer;
+    font: 750 .77rem/1.2 var(--bs-body-font-family);
+
+    &::before {
+      content: "";
+      width: .875rem;
+      height: .875rem;
+      flex: none;
+      background-color: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5.5' y='5.5' width='8' height='8' rx='1.2'/%3E%3Cpath d='M10.5 3.5v-.3A1.2 1.2 0 0 0 9.3 2h-6A1.2 1.2 0 0 0 2 3.2v6a1.2 1.2 0 0 0 1.2 1.3h.3'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    &:hover {
+      background: var(--tg-sky);
+      color: var(--tg-blue);
+    }
+
+    &[data-copy-state="copy-success"] {
+      background: #edf8f1;
+      border-color: #a9d5b7;
+      color: #22623b;
+    }
+  }
+}
+
+.tg-docs .td-content .highlight:has(> .code-toolbar) {
+  margin-block: 1rem;
+
+  > .code-toolbar {
+    margin: 0;
+  }
+}

@@ -1,0 +1,44 @@
+<figure class="tg-topology">
+  <figcaption><span><span class="tg-topology__dot"></span> A Trustgrid network</span><span class="tg-topology__index">FIG. 01</span></figcaption>
+  <svg viewBox="0 0 480 250" role="img" aria-labelledby="topology-title topology-description">
+    <title id="topology-title">Example Trustgrid network</title>
+    <desc id="topology-description">A cloud app reaches private data through a tunnel between a Trustgrid gateway and an edge node.</desc>
+    <defs>
+      <pattern id="topology-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+        <path d="M20 0H0V20" fill="none" stroke="#303e55" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <path d="M0 0h480v250H0z" fill="url(#topology-grid)"/>
+    <g fill="#17243a" stroke="#425673" stroke-width="1.2">
+      <rect x="24" y="48" width="150" height="155" rx="10"/>
+      <rect x="306" y="48" width="150" height="155" rx="10"/>
+    </g>
+    <g fill="#a8bedf" font-size="13" letter-spacing="1.15">
+      <text x="39" y="71">CLOUD</text>
+      <text x="441" y="71" text-anchor="end">PRIVATE SITE</text>
+    </g>
+    <path d="M147 125h186" stroke="#8cafff" stroke-width="2.5" stroke-dasharray="4 5"/>
+    <path d="M240 125V97" stroke="#6687c3" stroke-width="1.1"/>
+    <text x="240" y="88" fill="#c5d7ff" font-size="12" text-anchor="middle">ENCRYPTED TUNNEL</text>
+    <path d="M83 125h33m248 0h34" stroke="#748cae" stroke-width="1.5"/>
+    <g fill="#17243a" stroke="#92b4f9" stroke-width="1.6" stroke-linejoin="round">
+      <rect x="55" y="111" width="29" height="23" rx="3"/>
+      <path d="M55 117h29m-24-3h2m2 0h2"/>
+      <path d="M397 115c0-7 29-7 29 0v19c0 8-29 8-29 0z"/>
+      <ellipse cx="411.5" cy="115" rx="14.5" ry="5"/>
+      <path d="M397 124c0 8 29 8 29 0"/>
+    </g>
+    <g fill="#273f6a" stroke="#a9c4ff" stroke-width="1.65">
+      <rect x="116" y="109" width="31" height="32" rx="5"/>
+      <rect x="333" y="109" width="31" height="32" rx="5"/>
+      <path d="M123 120h17m-17 9h17m200-9h17m-17 9h17"/>
+    </g>
+    <g fill="#f2f6ff" font-size="13" text-anchor="middle">
+      <text x="69" y="163">App</text>
+      <text x="132" y="163">Gateway</text>
+      <text x="348" y="163">Edge node</text>
+      <text x="411" y="163">Data</text>
+    </g>
+    <circle cx="240" cy="125" r="4.5" fill="#c7dcff"/>
+  </svg>
+</figure>
