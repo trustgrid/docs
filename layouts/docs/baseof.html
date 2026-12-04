@@ -14,12 +14,16 @@
           {{ partial "version-banner.html" . }}
           {{ if not .Site.Params.ui.breadcrumb_disable }}{{ partial "breadcrumb.html" . }}{{ end }}
           {{ block "main" . }}{{ end }}
+          <div class="d-xl-none d-print-none">
+            {{ partialCached "tg-topic-indexes.html" . .Site.Language.Lang }}
+          </div>
         </main>
         <aside class="td-sidebar-toc d-none d-xl-block d-print-none" aria-label="Page navigation and links">
           {{ if and (not .Params.notoc) (ne .TableOfContents `<nav id="TableOfContents"></nav>`) }}
             <p class="tg-kicker">On this page</p>
           {{ end }}
           {{ partial "toc.html" . }}
+          {{ partialCached "tg-topic-indexes.html" . .Site.Language.Lang }}
           {{ partial "page-meta-links.html" . }}
         </aside>
       </div>

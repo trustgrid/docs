@@ -86,6 +86,26 @@
     padding: 1.5rem 1.25rem;
   }
 
+  .tg-topic-indexes {
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--tg-border);
+    padding-top: 1rem;
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem 1.2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    a {
+      color: var(--tg-blue);
+      font-weight: 700;
+    }
+  }
+
   .td-page-meta {
     margin-top: 1.5rem;
     border-top: 1px solid var(--tg-border);

@@ -1,0 +1,11 @@
+<nav class="tg-topic-indexes" aria-label="Browse topics">
+  <p class="tg-kicker">Browse topics</p>
+  <ul>
+    {{ with .Site.GetPage "/tags" }}
+      <li><a href="{{ .RelPermalink }}">All tags</a></li>
+    {{ end }}
+    {{ with .Site.GetPage "/categories" }}
+      <li><a href="{{ .RelPermalink }}">All categories</a></li>
+    {{ end }}
+  </ul>
+</nav>
