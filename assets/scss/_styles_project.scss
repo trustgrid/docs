@@ -1,92 +1,198 @@
-/*
-
-Add style overrides here
-
-*/
-
-h1 {
-  font-size: 2rem;
+:root {
+  --tg-ink: #17243b;
+  --tg-muted: #4d5e75;
+  --tg-blue: #1e53bd;
+  --tg-sky: #e9f0ff;
+  --tg-paper: #f6f8fc;
+  --tg-border: #dce4ef;
+  --tg-white: #fff;
+  --tg-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --tg-header-height: 0px;
+  --bs-body-color: var(--tg-ink);
+  --bs-link-color: var(--tg-blue);
 }
 
-h2 {
-  font-size: 1.8rem;
+body > header {
+  position: relative;
+  z-index: 32;
 }
 
-h3 {
-  font-size: 1.5rem;
+body .td-navbar {
+  position: static;
+  padding: 0;
+  background: var(--tg-white);
+  border-bottom: 1px solid var(--tg-border);
 }
 
-h4 {
-  font-size: 1.3rem;
+.tg-frame {
+  width: calc(100% - clamp(2rem, 7vw, 7rem));
+  max-width: 80rem;
+  margin-inline: auto;
 }
 
-h5 {
-  font-size: 1.15rem;
-}
+.tg-navbar {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  column-gap: 1rem;
+  padding-block: .7rem .45rem;
 
-#td-cover-block-0 {
-  background: #403F4C;
-}
-
-.td-navbar {
-  background: #fff !important;
   .navbar-brand {
-    color: #aaa;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin: 0;
+    padding: .25rem 0;
+    color: var(--tg-ink);
+
+    svg {
+      height: 1.32rem;
+      width: auto;
+      margin: 0;
+    }
+
+    svg .cls-1 {
+      fill: var(--tg-ink);
+    }
+  }
+
+  &__docs {
+    border-left: 1px solid var(--tg-border);
+    padding-left: .75rem;
+    font-size: .9rem;
+    font-weight: 800;
+  }
+
+  .navbar-nav {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    column-gap: clamp(.25rem, 1vw, .9rem);
+    padding: .35rem 0 0;
+
+    .nav-item {
+      padding: 0;
+    }
+  }
+
+  .navbar-nav .nav-link {
+    border-radius: .35rem;
+    color: var(--tg-muted);
+    font-size: .875rem;
+    font-weight: 700;
+    padding: .45rem .5rem;
+  }
+
+  .navbar-nav .nav-link:hover,
+  .navbar-nav .nav-link.active {
+    color: var(--tg-blue);
+    background: var(--tg-sky);
+  }
+
+  &__search {
+    grid-row: 1;
+    grid-column: 2;
+    min-width: 0;
   }
 }
 
-.td-search {
-  .td-search__icon {
-    color: #797676;
+.tg-navbar .td-search {
+  color: var(--tg-muted);
+
+  &__input.form-control {
+    border: 1px solid var(--tg-border);
+    border-radius: .5rem;
+    background: var(--tg-paper);
+    color: var(--tg-ink);
+    font-size: .875rem;
+    min-height: 2.5rem;
+    padding-inline-start: 2.2rem;
+    text-indent: 0;
   }
 
-  .td-search__input {
-    color: #aaa;
-    border: 1px solid #ccc;
-    ::placeholder {
-      color: #aaa;
+  &__input::placeholder,
+  &__icon {
+    color: var(--tg-muted);
+  }
+}
+
+.tg-skip-link {
+  position: absolute;
+  inset: .5rem auto auto .5rem;
+  z-index: 1;
+  padding: .65rem 1rem;
+  background: var(--tg-white);
+  color: var(--tg-blue);
+  transform: translateY(-140%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--tg-blue);
+  outline-offset: 3px;
+}
+
+.tg-kicker {
+  color: var(--tg-blue);
+  font: 600 .75rem/1.55 var(--tg-mono);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  margin: 0 0 .7rem;
+
+  > span {
+    display: inline-block;
+    width: .55rem;
+    height: .55rem;
+    margin-inline-end: .5rem;
+    background: currentColor;
+    border-radius: 50%;
+  }
+}
+
+.td-footer {
+  background: var(--tg-ink);
+}
+
+:is(.td-home, .tg-docs) .td-footer {
+  margin-inline: 0;
+}
+
+@media (min-width: 62rem) {
+  :root {
+    --tg-header-height: 4.25rem;
+  }
+
+  body > header {
+    position: sticky;
+    top: 0;
+  }
+
+  .tg-navbar {
+    min-height: calc(var(--tg-header-height) - 1px);
+    grid-template-columns: max-content 1fr minmax(10rem, 14rem);
+    gap: 1rem;
+    padding: 0;
+
+    .navbar-nav {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: end;
+    }
+
+    &__search {
+      grid-column: 3;
     }
   }
 }
 
-.td-navbar-cover {
-  .nav-link {
-    text-shadow: none;
+@media print {
+  body > header {
+    display: none;
   }
 }
 
-.navbar-dark .navbar-nav .nav-link {
-  color: #aaa;
-
-  .active {
-    color: #888;
-  }
-
-  :hover {
-    color: #888;
-  }
-
-  :focus {
-    color: #888 !important;
-  }
-}
-
-.navbar-dark .navbar-nav .nav-link:focus {
-  color: #888;
-}
-
-.navbar-dark .navbar-nav .nav-link:hover {
-  color: #888;
-}
-
-.feedback--title {
-  margin-top: 3rem;
-  font-size: 1.2rem;
-}
-
-.title {
-  .version {
-    color: black;
-    background-color: #7d8492;
-  }
-}
+@import "tg-home";
+@import "tg-docs";

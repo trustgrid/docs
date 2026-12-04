@@ -1,0 +1,217 @@
+.tg-docs__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: 102rem;
+  margin-inline: auto;
+
+  main {
+    min-width: 0;
+    padding: 1.2rem clamp(1rem, 3.2vw, 3.75rem) 3.5rem;
+    overflow-wrap: anywhere;
+    scroll-margin-top: var(--tg-header-height);
+  }
+
+  .td-sidebar {
+    background: var(--tg-paper);
+    border: solid var(--tg-border);
+    border-width: 0 0 1px;
+    padding: .35rem 1rem;
+  }
+
+  .td-sidebar__search {
+    padding: 0;
+  }
+
+  .td-sidebar__search .td-search {
+    display: none;
+  }
+
+  .td-sidebar__toggle {
+    margin: 0 !important;
+    padding: .75rem .2rem !important;
+    width: 100%;
+    color: var(--tg-blue);
+    text-align: start;
+    text-decoration: none;
+
+    &::after {
+      content: "Browse this section";
+      margin-left: .7rem;
+      color: var(--tg-ink);
+      font: 750 .875rem/1.25 var(--bs-body-font-family);
+    }
+  }
+
+  .td-sidebar-nav {
+    margin: 0;
+    padding: 0;
+    scrollbar-width: thin;
+  }
+
+  .td-sidebar-nav > .td-sidebar-nav__section {
+    padding-left: 0;
+  }
+
+  .td-sidebar-link {
+    color: var(--tg-muted);
+    padding: .4rem .55rem;
+    border-radius: .38rem;
+    font-size: .875rem;
+    line-height: 1.42;
+
+    &:hover {
+      background: var(--tg-sky);
+      color: var(--tg-blue);
+    }
+
+    &.active {
+      background: var(--tg-sky);
+      color: var(--tg-blue);
+      box-shadow: inset 2px 0 var(--tg-blue);
+    }
+
+    &.tree-root {
+      color: var(--tg-ink);
+      border: 0;
+      letter-spacing: -.015em;
+      margin-bottom: .45rem;
+    }
+  }
+
+  .td-sidebar-toc {
+    border-color: var(--tg-border);
+    font-size: .82rem;
+    padding: 1.5rem 1.25rem;
+  }
+
+  .td-page-meta {
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--tg-border);
+    padding-top: 1rem;
+  }
+
+  .td-page-meta a,
+  .td-toc a {
+    color: var(--tg-muted);
+    line-height: 1.45;
+    font-weight: 550;
+  }
+
+  .td-breadcrumbs {
+    margin-bottom: 1.4rem;
+    font-size: .81rem;
+
+    a {
+      color: var(--tg-muted);
+    }
+  }
+
+  .td-content {
+    max-width: 80ch;
+    line-height: 1.65;
+
+    > h1 {
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      font-weight: 800;
+      letter-spacing: -.055em;
+      line-height: 1.08;
+    }
+
+    > h2,
+    > h3 {
+      font-weight: 800;
+      letter-spacing: -.033em;
+      line-height: 1.2;
+    }
+
+    > h2 {
+      font-size: clamp(1.5rem, 2.5vw, 2.07rem);
+    }
+
+    > h3 {
+      font-size: clamp(1.25rem, 2vw, 1.6rem);
+    }
+
+    :is(h2, h3, h4, h5, h6)[id] {
+      scroll-margin-top: calc(var(--tg-header-height) + 1.1rem);
+    }
+
+    > .alert-primary {
+      color: var(--tg-ink);
+      background: var(--tg-paper);
+      border: 1px solid var(--tg-border);
+      border-left: 3px solid var(--tg-blue);
+      border-radius: .45rem;
+    }
+
+    > pre,
+    > .highlight {
+      border-radius: .55rem;
+    }
+
+    > table {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .td-heading-self-link:focus-visible {
+      visibility: visible;
+    }
+  }
+}
+
+.feedback--title {
+  margin-top: 3rem;
+  font-size: 1.2rem;
+}
+
+.title .version {
+  color: var(--tg-ink);
+  background: var(--tg-sky);
+}
+
+@media (min-width: 48rem) {
+  .tg-docs__layout {
+    grid-template-columns: clamp(12rem, 20vw, 16rem) minmax(0, 1fr);
+
+    .td-sidebar {
+      border-width: 0 1px 0 0;
+      padding: 1.2rem .85rem;
+    }
+
+    .td-sidebar__search {
+      display: none !important;
+    }
+
+    .td-sidebar__inner,
+    .td-sidebar-toc {
+      top: var(--tg-header-height);
+    }
+
+    .td-sidebar-nav {
+      max-height: calc(100dvh - var(--tg-header-height) - 1.25rem);
+    }
+
+    .td-sidebar-toc {
+      height: calc(100dvh - var(--tg-header-height));
+    }
+  }
+}
+
+@media (min-width: 75rem) {
+  .tg-docs__layout {
+    grid-template-columns: clamp(14rem, 18vw, 17rem) minmax(0, 1fr) clamp(11rem, 15vw, 15rem);
+
+    main {
+      padding-top: 1.6rem;
+    }
+  }
+}
+
+@media print {
+  .tg-docs__layout {
+    display: block;
+  }
+}

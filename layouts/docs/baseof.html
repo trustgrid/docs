@@ -1,0 +1,30 @@
+<!doctype html>
+<html itemscope itemtype="http://schema.org/WebPage" lang="{{ .Site.Language.Lang }}" class="no-js">
+  <head>
+    {{ partial "head.html" . }}
+  </head>
+  <body class="td-{{ .Kind }} tg-docs{{ with .Page.Params.body_class }} {{ . }}{{ end }}">
+    <header>{{ partial "navbar.html" . }}</header>
+    <div class="td-outer">
+      <div class="td-main tg-docs__layout">
+        <aside class="td-sidebar d-print-none" aria-label="Documentation navigation">
+          {{ partial "sidebar.html" . }}
+        </aside>
+        <main id="main-content" tabindex="-1">
+          {{ partial "version-banner.html" . }}
+          {{ if not .Site.Params.ui.breadcrumb_disable }}{{ partial "breadcrumb.html" . }}{{ end }}
+          {{ block "main" . }}{{ end }}
+        </main>
+        <aside class="td-sidebar-toc d-none d-xl-block d-print-none" aria-label="Page navigation and links">
+          {{ if and (not .Params.notoc) (ne .TableOfContents `<nav id="TableOfContents"></nav>`) }}
+            <p class="tg-kicker">On this page</p>
+          {{ end }}
+          {{ partial "toc.html" . }}
+          {{ partial "page-meta-links.html" . }}
+        </aside>
+      </div>
+      {{ partial "footer.html" . }}
+    </div>
+    {{ partial "scripts.html" . }}
+  </body>
+</html>

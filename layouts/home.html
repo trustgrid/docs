@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="{{ .Site.Language.Lang }}" class="no-js">
+  <head>
+    {{ partial "head.html" . }}
+  </head>
+  <body class="td-home">
+    <header>{{ partial "navbar.html" . }}</header>
+    <div class="td-outer">
+      <main id="main-content" class="td-main" tabindex="-1">
+        <section class="tg-hero" aria-labelledby="tg-home-title">
+          <div class="tg-frame tg-hero__inner">
+            <div>
+              <p class="tg-kicker"><span></span> Product documentation</p>
+              <h1 id="tg-home-title">Connect apps to data. <em>Anywhere.</em></h1>
+              <p class="tg-hero__summary">{{ .Description }}</p>
+              <div class="tg-hero__actions">
+                <a class="tg-button" href="{{ (site.GetPage "/getting-started").RelPermalink }}">Get started <span aria-hidden="true">→</span></a>
+                <a class="tg-inline-link" href="{{ (site.GetPage "/tutorials/deployments").RelPermalink }}">Deploy a node <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+            {{ partial "tg-topology.html" . }}
+          </div>
+        </section>
+
+        <section class="tg-frame tg-paths" aria-labelledby="tg-paths-title">
+          <div class="tg-section-head">
+            <p class="tg-kicker">Choose a path</p>
+            <h2 id="tg-paths-title">What are you here to do?</h2>
+          </div>
+          <div class="tg-path-grid">
+            {{ $paths := slice
+              (dict "path" "/tutorials/deployments" "index" "01 / SETUP" "name" "Deploy a node" "description" "Find deployment guides for AWS, Azure, Google Cloud, and VMware." "icon" "M3 7h18v4H3z M3 15h18v4H3z M6 9h.01 M6 17h.01")
+              (dict "path" "/docs" "index" "02 / REFERENCE" "name" "Configure Trustgrid" "description" "Look up Portal settings for nodes, clusters, networking, and more." "icon" "M4 6h16 M4 12h16 M4 18h16 M8 4v4 M16 10v4 M10 16v4")
+              (dict "path" "/tutorials/operations-runbook" "index" "03 / OPERATIONS" "name" "Troubleshoot a network" "description" "Follow runbooks for node outages, latency, and failover." "icon" "M3 12h4l3-7 4 14 3-7h4")
+            }}
+            {{ range $paths }}
+              <a class="tg-path" href="{{ (site.GetPage .path).RelPermalink }}">
+                <div class="tg-path__top">
+                  <span class="tg-path__icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ .icon }}"/></svg>
+                  </span>
+                  <span class="tg-path__index">{{ .index }}</span>
+                </div>
+                <h3>{{ .name }}</h3>
+                <p>{{ .description }}</p>
+                <span class="tg-path__arrow" aria-hidden="true">→</span>
+              </a>
+            {{ end }}
+          </div>
+        </section>
+
+        <section class="tg-frame tg-directory" aria-labelledby="tg-directory-title">
+          <div>
+            <p class="tg-kicker">Worth bookmarking</p>
+            <h2 id="tg-directory-title">Resources</h2>
+          </div>
+          <ul class="tg-directory__links">
+            <li><a href="{{ (site.GetPage "/release-notes").RelPermalink }}">Release notes <span aria-hidden="true">→</span></a></li>
+            <li><a href="{{ (site.GetPage "/help-center").RelPermalink }}">Help Center <span aria-hidden="true">→</span></a></li>
+            <li><a href="https://apidocs.trustgrid.io/">API reference <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://registry.terraform.io/providers/trustgrid/tg/latest">Terraform provider <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://status.trustgrid.io/">Platform status <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </section>
+      </main>
+      {{ partial "footer.html" . }}
+    </div>
+    {{ partialCached "scripts.html" . }}
+  </body>
+</html>
