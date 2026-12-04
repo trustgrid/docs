@@ -101,6 +101,8 @@ This group provides live node diagnostics, utilization history, and debug log to
 | `get_errors_status` | Reports current node errors. Set `startupOnly: true` to show only startup errors. |
 | `get_node_stats` | Returns recent samples for CPU, memory, disk, heap, traffic, and flow counts. Defaults to a 60-minute window with 5-minute samples and supports windows up to 24 hours. Empty results are inconclusive. If `timedOut` is true, collection stopped at its deadline and the results may be incomplete. |
 
+The former codemode function `getRealtimeUsage` had the lookup alias `get_realtime_usage` in `describe`. Its endpoint returned HTTP 404, so the function was removed. Use `get_node_stats` directly on `/mcp/tools`, or call `codemode.get_node_stats` inside `code`.
+
 #### Network diagnostics
 
 | Tool | What it does |
