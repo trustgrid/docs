@@ -109,8 +109,12 @@
   }
 
   .td-content {
-    max-width: 80ch;
     line-height: 1.65;
+
+    > :is(.alert, .highlight, .lead, blockquote, ol, p, pre, ul),
+    > dl dd {
+      max-width: 100%;
+    }
 
     > h1 {
       font-size: clamp(2rem, 4vw, 3.3rem);
