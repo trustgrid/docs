@@ -4,78 +4,147 @@ linkTitle: "Tools"
 description: "Tool groups exposed by the Trustgrid MCP server and what each tool does."
 ---
 
-The Trustgrid MCP server organizes its tools into three groups. Each group is available at a distinct URL path, and paths can be combined to get the union of multiple groups.
+The Trustgrid MCP server exposes three tool groups over Streamable HTTP. Each group has its own URL path. Use `/mcp/all` to get every group on one connection.
+
+## Available on every endpoint
+
+| Tool | What it does |
+| --- | --- |
+| `get_context` | Returns the current session's organization ID and primary domain. |
+| `glossary` | Defines Trustgrid terms such as node, network, flow, and route. |
 
 ## Tool groups
 
 ### codemode (`/mcp/codemode`)
 
-The codemode group is the default when no path suffix is specified. It provides an AI code execution sandbox with full read-only access to the Trustgrid API, plus documentation search and structured resource inspection. This reduces token usage and agent turns, and allows your agent to perform complex multi-step reasoning and data retrieval in a deterministic single turn — without needing to switch back and forth between tools.
+This is the default group at `/mcp`. Use it to search the docs and function catalog or to combine several read queries in one sandboxed JavaScript call.
 
-| Tool       | Description                                                                                                                           |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `search`   | Semantic and keyword search across Trustgrid documentation. Returns relevant excerpts with source links.                              |
-| `describe` | Describe a codemode function. This provides the full signature to help your agent write valid code.                                   |
-| `code`     | Execute sandboxed JavaScript with access to the full read-only Trustgrid API. Use for custom queries, aggregations, and bulk lookups. |
-| `followUp` | Paginate through results from a prior `code` or `search` call.                                                                        |
+| Tool | What it does |
+| --- | --- |
+| `search` | Finds Trustgrid API functions, node diagnostic functions, and relevant documentation. |
+| `describe` | Returns the full input and output signature for a named codemode function. |
+| `code` | Runs an async JavaScript function in a sandbox. Use it to query, filter, and combine results from Trustgrid API and diagnostic functions. |
+| `followUp` | Returns the next page of a cached result. Pass the `toolCallId` shown in the pagination hint. |
 
-The `code` tool gives the AI direct access to all Trustgrid API endpoints within a JavaScript sandbox. It can traverse relationships, aggregate data across nodes, or do anything the REST API supports — without risking writes or configuration changes.
+Functions called inside `code` are separate from the standalone tools listed below. Use `search` and `describe` to find their names and inputs. For example, `listNodes` is a codemode function and `list_nodes` is its standalone equivalent in the `read` group. To call standalone node diagnostics, include the `tools` group in your endpoint.
 
-Codemode also includes all [node diagnostic tools](#tools-mcptools) from the `tools` group.
-
-The codemode scope requires broad read permissions. See [Authentication]({{<relref "docs/mcp/authentication" >}}) for credential setup.
+The codemode group requests a broad set of read OAuth scopes. See [Authentication]({{<relref "docs/mcp/authentication" >}}) for credential setup.
 
 ### read (`/mcp/read`)
 
-The read group exposes individual Trustgrid API operations as discrete MCP tools — one tool per API endpoint, roughly.
+These are standalone tools for a subset of the read-only Trustgrid API. The group also includes the [historical gateway telemetry tools](#historical-gateway-telemetry). It requests fewer OAuth scopes than codemode.
 
-| Tool family          | Examples                                                                   | Description                                                                                                                                                                                |
-| -------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Nodes                | `list_nodes`, `get_node`, `list_node_events`                               | Node inventory, full node records, and node event history.                                                                                                                                 |
-| Clusters             | `list_clusters`, `get_cluster`, `list_cluster_vpn_routes`                  | Cluster inventory plus cluster VPN topology, routes, interfaces, and services.                                                                                                             |
-| Domains              | `get_domain`                                                               | Domain details and configuration.                                                                                                                                                          |
-| Alerts               | `list_alerts_v2`, `list_node_alerts_v2`                                    | Active alert lists at the org or node level.                                                                                                                                               |
-| Audit logs           | `tail_config_audit`, `tail_node_audit`                                     | Configuration change history and node audit trails.                                                                                                                                        |
-| Events               | `list_events`                                                              | Platform event stream for the org.                                                                                                                                                         |
-| VPN networks         | `list_node_vpn_networks`, `list_node_vpn_routes`, `list_node_vpn_services` | Node VPN topology, routes, interfaces, import/export routes, and services.                                                                                                                 |
-| Virtual networks     | `list_virtual_networks`, `list_network_routes`, `list_network_objects`     | Overlay network configuration including routes, objects, groups, and port forwarding.                                                                                                      |
-| Flow logs            | `list_flow_logs`                                                           | Query network traffic flow logs with filters and pagination.                                                                                                                               |
-| Historical telemetry | `get_hop_monitoring`, `get_gateway_latency_history`                        | Stored per-minute tunnel RTT and hop data from the Data Plane panel, summarized per gateway and per hop. Returns summaries, plus the per-minute series on request; no p95 or loss figures. |
+#### Nodes, clusters, and domains
 
-The read group requires a smaller set of OAuth scopes than codemode, making it suitable for tightly scoped service integrations.
+| Tool | What it does |
+| --- | --- |
+| `list_nodes` | Lists nodes in the organization. |
+| `get_node` | Returns a node's details. |
+| `list_clusters` | Lists clusters in the organization. |
+| `get_cluster` | Returns a cluster's details. |
+| `get_domain` | Returns a domain's details and configuration. |
+
+#### Alerts, events, and audit logs
+
+| Tool | What it does |
+| --- | --- |
+| `list_alerts_v2` | Lists alerts across the organization. |
+| `list_node_alerts_v2` | Lists alerts for a node. |
+| `list_events` | Lists platform events for the organization. |
+| `list_node_events` | Lists events for a node. |
+| `tail_config_audit` | Reads recent configuration audit entries. |
+| `tail_node_audit` | Reads recent audit entries for a node. |
+| `list_flow_logs` | Queries recorded network flows with filters and pagination. |
+
+#### Node and cluster VPNs
+
+| Tool | What it does |
+| --- | --- |
+| `list_node_vpn_networks` | Lists VPN networks configured on a node. |
+| `get_node_vpn_network` | Returns the configuration of one VPN network on a node. |
+| `list_node_vpn_interfaces` | Lists interfaces in a node VPN network. |
+| `list_node_vpn_routes` | Lists routes in a node VPN network. |
+| `list_node_vpn_import_routes` | Lists dynamic import routes for a node VPN network. |
+| `list_node_vpn_export_routes` | Lists dynamic export routes for a node VPN network. |
+| `list_node_vpn_services` | Lists services in a node VPN network. |
+| `list_cluster_vpn_networks` | Lists VPN networks configured on a cluster. |
+| `get_cluster_vpn_network` | Returns the configuration of one VPN network on a cluster. |
+| `get_cluster_vpn_dns` | Returns DNS configuration for a cluster VPN network. |
+| `list_cluster_vpn_interfaces` | Lists interfaces in a cluster VPN network. |
+| `list_cluster_vpn_routes` | Lists routes in a cluster VPN network. |
+| `list_cluster_vpn_import_routes` | Lists dynamic import routes for a cluster VPN network. |
+| `list_cluster_vpn_export_routes` | Lists dynamic export routes for a cluster VPN network. |
+| `list_cluster_vpn_services` | Lists services in a cluster VPN network. |
+
+#### Virtual networks
+
+| Tool | What it does |
+| --- | --- |
+| `list_virtual_networks` | Lists virtual networks in the organization. |
+| `list_network_routes` | Lists routes in a virtual network. |
+| `list_network_objects` | Lists objects in a virtual network. |
+| `list_network_groups` | Lists network object groups in a virtual network. |
+| `get_network_group` | Lists the members of a network object group. |
+| `list_network_port_forwardings` | Lists port forwarding rules in a virtual network. |
 
 ### tools (`/mcp/tools`)
 
-The tools group exposes discrete, live diagnostic tools that execute directly on Trustgrid nodes. Most tools invoke a service on the node and return the live result.
+This group provides live node diagnostics, utilization history, and debug log tools. It also includes the [historical gateway telemetry tools](#historical-gateway-telemetry). The group requests `nodes::read` and additional OAuth scopes for node diagnostics. Each operation uses the caller's permissions.
 
-| Tool                          | Description                                                                                                                                                                                  |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `get_runtime_status`          | Node runtime status: running services, disk usage, memory, systemd unit states.                                                                                                              |
-| `get_network_status`          | Node networking: interface states, link status, assigned IP addresses as seen by the node right now.                                                                                         |
-| `get_dataplane_status`        | Gateway route connectivity: which gateway routes are up or down, including per-route status.                                                                                                 |
-| `get_errors_status`           | Currently reported errors from the node. Pass `startupOnly: true` to filter to startup-phase errors only.                                                                                    |
-| `test_tcp_connectivity`       | Attempt a TCP handshake from the node to a `host:port` target and report success or failure.                                                                                                 |
-| `test_repo_connectivity`      | Verify the node can reach its configured Trustgrid apt repositories. Reports per-repo success.                                                                                               |
-| `test_dns_health`             | Test DNS resolution against the node's configured resolvers. Returns per-server results.                                                                                                     |
-| `test_gateway_latency`        | Run a latency trace from the node to a named gateway. Returns per-hop latency measurements.                                                                                                  |
-| `test_packet_path`            | Simulate a TCP packet entering the node's virtual network and trace the path through routing and policy rules.                                                                               |
-| `get_packet_capture`          | Run a bounded tcpdump on a node interface and return captured packet lines. Accepts BPF filter expressions.                                                                                  |
-| `get_hop_monitoring`          | Per-hop RTT history to each gateway peer over up to 24 hours. Reads stored data; runs nothing on the node. Low coverage means the hop did not answer probes; it is not a packet-loss figure. |
-| `get_gateway_latency_history` | Tunnel RTT history to each gateway and path over up to 24 hours. Reads stored data; runs nothing on the node. Returns per-minute aggregates; no p95 or loss figures.                         |
+#### Node status and utilization
 
-The tools group requires `nodes::read` plus service-specific scopes. The node does not need to be fully healthy to run most diagnostics — that's the point.
+| Tool | What it does |
+| --- | --- |
+| `get_runtime_status` | Reports running services, disk usage, memory, and systemd unit states from the node. |
+| `get_network_status` | Reports the node's current network interfaces, link states, and assigned IP addresses. |
+| `get_dataplane_status` | Lists configured gateway routes and reports their current connectivity. |
+| `get_errors_status` | Reports current node errors. Set `startupOnly: true` to show only startup errors. |
+| `get_node_stats` | Returns recent samples for CPU, memory, disk, heap, traffic, and flow counts. Defaults to a 60-minute window with 5-minute samples and supports windows up to 24 hours. Empty results are inconclusive. If `timedOut` is true, collection stopped at its deadline and the results may be incomplete. |
+
+#### Network diagnostics
+
+| Tool | What it does |
+| --- | --- |
+| `list_active_flows` | Lists a node's current network flows. Filter by protocol, IP address, port, container, or virtual network. |
+| `test_tcp_connectivity` | Tests whether the node can complete a TCP handshake with a destination and port. |
+| `test_repo_connectivity` | Checks reachability for each of the node's configured package repositories. |
+| `test_dns_health` | Checks DNS resolution against the node's configured resolvers and reports results for each. |
+| `test_gateway_latency` | Runs a latency trace from the node to a gateway and returns per-hop measurements. |
+| `test_packet_path` | Simulates a TCP packet entering a virtual network and traces the routing and policy decisions. |
+| `get_packet_capture` | Captures traffic on a node interface and returns a bounded set of packet summary lines. Accepts a BPF filter. |
+| `ws_ping` | Sends ICMP echo requests from a node and returns latency and packet loss. |
+| `ws_arping` | Checks whether a host responds to ARP on the node's local network and reports the responder's MAC address. |
+
+#### Debug logs
+
+| Tool | What it does |
+| --- | --- |
+| `list_debug_logs` | Lists available debug log archives for a node. |
+| `get_debug_log_url` | Returns a signed download URL for a specific debug log archive. |
+| `publish_debug_logs` | Asks the node to generate and upload a fresh debug log archive. Check `list_debug_logs` first and reuse a suitable archive if one exists. |
+
+See [Debug Logs]({{<relref "help-center/ops-logs/debug-logs" >}}) for more about these archives.
+
+### Historical gateway telemetry
+
+These tools are available in both the `read` and `tools` groups. They query stored data for windows up to 24 hours and can include per-minute series with `includeSeries: true`.
+
+| Tool | What it does |
+| --- | --- |
+| `get_hop_monitoring` | Summarizes round-trip time (RTT) for each hop toward a gateway peer. Coverage shows how often a hop answered probes. It does not measure packet loss. |
+| `get_gateway_latency_history` | Summarizes tunnel RTT for each gateway and path, including minimum, maximum, mean, and sample count. |
 
 ## Combining groups
 
-Paths are combinable and order-independent. The server serves the union of all named groups:
+Combine group names in either order. The server returns the union of their tools. Use the same URL for a given client session.
 
-```
+```text
 https://mcp.trustgrid.io/mcp/codemode/read
 https://mcp.trustgrid.io/mcp/read/tools
-https://mcp.trustgrid.io/mcp/codemode/read/tools
+https://mcp.trustgrid.io/mcp/all
 ```
 
-Use the combined paths when your workflow needs both the `code` sandbox and direct per-resource tools, or when you want a single endpoint for a client that doesn't let you configure multiple servers.
+Use `/mcp/all` or `/mcp/codemode/read/tools` when a client needs all three groups.
 
 ## Rate limits
 
