@@ -19,7 +19,7 @@ flowchart LR
 ## Before you begin
 
 - [Deploy two Trustgrid appliance nodes in AWS]({{<relref "tutorials/deployments/deploy-aws">}}) and [configure them as an active/standby gateway cluster]({{<relref "docs/clusters">}}). Follow the AWS deployment guide for EC2 source/destination checks and cluster connectivity.
-- Use appliance software that supports GRE virtual-network attachments with NAT and a Portal that supports BGP VPN export match prefixes. Check with [Trustgrid Support]({{<relref "help-center/trustgrid-support">}}) for compatible builds.
+- Use appliance software that supports GRE virtual-network attachments with NAT and a Portal that supports BGP VPN export match prefixes.
 - Attach the gateway cluster to the Trustgrid virtual network that reaches the remote site. Verify the VPN route to the remote prefix and the return route before adding Connect. For that initial setup, see [Configure a Layer 3 VPN]({{<relref "tutorials/config-l3-vpn">}}).
 - Use distinct, non-overlapping CIDRs for application VPCs, transport VPCs, TGW addresses, and Trustgrid overlay addresses. Each Region needs its own application subnets and overlay NAT ranges.
 
