@@ -72,7 +72,7 @@ On the Trustgrid cluster, open **Network** → **Interfaces**, select the LAN in
 
 ### Attach a member tunnel by API
 
-The cluster's **Address Translation** interface picker may omit tunnels defined on individual members. After attaching the virtual network to the cluster, use `POST /api/v2/cluster/{fqdn}/vpn/{networkName}/interface` to add the tunnel and NATs. Substitute your cluster name, network name, tunnel name, and CIDRs.
+The cluster's **Address Translation** interface picker reads the cluster configuration and skips tunnels defined on individual members. The Portal makes **Address Translation** read-only on clustered nodes. After attaching the virtual network to the cluster, use `POST /api/v2/cluster/{fqdn}/vpn/{networkName}/interface` to attach the member tunnel by name and add its NATs. Substitute your cluster name, network name, tunnel name, and CIDRs.
 
 ```json
 {
