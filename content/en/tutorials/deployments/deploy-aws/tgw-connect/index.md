@@ -82,12 +82,12 @@ Leave node-wide IP forwarding disabled for this NAT-based design. The GRE interf
 
 Configure [BGP]({{<relref "docs/nodes/appliances/bgp">}}) on **each node**.
 
-1. Enable the router. Set **ID** (`_bgp.id`) to the node's GRE inside IPv4 address without the CIDR suffix. The node also binds the BGP listener to this address. A valid LAN or WAN IPv4 address can pass validation while leaving the AWS inside address without a listener.
-2. Set **ASN** to the Trustgrid ASN you entered in AWS. Enable **Client** (`client: true`) so the node initiates connections. Both AWS BGP neighbors are directly reachable through the GRE inside subnet.
-3. Add a named peer group. Add both AWS **inside** BGP IPs as separate peers with the AWS TGW ASN. Give each peer a name. Both the group and every peer require a non-empty name in `_bgp`.
+1. Enable the router. Set **ID** to the node's GRE inside IPv4 address without the CIDR suffix. The node binds the BGP listener to this address. A valid LAN or WAN IPv4 address can pass validation while leaving the AWS inside address without a listener.
+2. Set **ASN** to the Trustgrid ASN you entered in AWS. Enable **Client** so the node initiates connections. Both AWS BGP neighbors are directly reachable through the GRE inside subnet.
+3. Add a peer group and give it a name. Add both AWS **inside** BGP IPs as separate peers with the AWS TGW ASN. Give each peer a name.
 4. In the peer group's **Exports**, add an **Allow** policy. Set **Match when node is active cluster member** to **Yes** and select your **Virtual Network**. In **Match Prefixes**, add `172.21.0.0/24` with **Exact** when an exact VPN `/24` exists. If you intentionally summarize reachable more-specific VPN routes, choose **Configured**. One reachable more-specific route can keep a summary advertised. Use that mode only when the cluster can forward traffic for the aggregate you advertise.
 5. Keep BGP imports limited to the routes the design needs. This example uses LAN interface routes for application and transport reachability, so it does not require a BGP import policy.
-6. After saving and confirming the node has applied the configuration, click **Restart BGP**. Do this on each member after changing `_bgp` for this setup. A restart resets that node's BGP sessions. Make changes one member at a time on a cluster carrying traffic.
+6. After saving and confirming the node has applied the BGP settings, click **Restart BGP**. A restart resets that node's BGP sessions. Make changes one member at a time on a cluster carrying traffic.
 
 Use the active-member match on both gateways. It is possible for both members to have established BGP sessions. Only the active member should advertise the reachable VPN prefixes. If both advertise an eligible path, AWS can send traffic to the standby, which cannot forward that VPN traffic.
 
@@ -113,7 +113,7 @@ Use a test application subnet before moving production traffic.
 
 | Symptom | Check |
 | --- | --- |
-| Neither BGP session establishes | Verify the GRE outer source and destination on the LAN and protocol `47` in the AWS security rules. Confirm `_bgp.id` matches the node's GRE inside IP, **Client** is enabled, and the peer IPs and ASNs match AWS. |
+| Neither BGP session establishes | Verify the GRE outer source and destination on the LAN and protocol `47` in the AWS security rules. Confirm **ID** matches the node's GRE inside IP, **Client** is enabled, and the peer IPs and ASNs match AWS. |
 | BGP shows no peers | Check that the router ID is a valid IPv4 address and the group and both peers have names. Older versions can discard malformed settings and report the error only in the node log. Verify the applied configuration, then restart BGP. |
 | BGP is established but the `/24` is absent | Check active membership, the selected virtual network, reachable VPN routes, and the match mode. Verify Connect propagation into the TGW table associated with the application VPC. |
 | The route is installed but traffic fails | Check the GRE VPN attachment, both NAT matches, the access policy, and the overlay return route. Check the TGW table associated with Connect for the route back to the application subnet. |

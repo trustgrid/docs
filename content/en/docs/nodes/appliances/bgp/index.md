@@ -112,7 +112,7 @@ If you enter an **Advertised Prefix** override, the mode still controls whether 
 
 ## AWS Transit Gateway Connect
 
-Set **ID** (`_bgp.id`) to the node's GRE inside IPv4 address, without the CIDR suffix. This sets the BGP listener bind address that the AWS Transit Gateway uses to dial the node. Enable **Client**, give the peer group and both AWS peers names, and restart BGP after applying the configuration.
+Set **ID** to the node's GRE inside IPv4 address, without the CIDR suffix. This sets the BGP listener bind address that the AWS Transit Gateway uses to dial the node. Enable **Client**, give the peer group and both AWS peers names, and restart BGP after applying the configuration.
 
 For an active/standby cluster, condition VPN exports on the active member. Use the local BGP advertisement and a less-specific static route over inter-Region peering for regional failover. Leave MED at the default for this design. AWS compares prefix length before BGP path attributes. See [Deploy AWS Transit Gateway Connect]({{<relref "tutorials/deployments/deploy-aws/tgw-connect">}}) and [AWS route evaluation order](https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html#tgw-route-evaluation-order).
 
