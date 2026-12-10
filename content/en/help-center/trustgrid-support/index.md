@@ -14,7 +14,7 @@ Paying Trustgrid customers can contact our support team for assistance for Tier 
 
 Below are the methods or requesting support from Trustgrid:
 
-- [Request support via the Portal]({{<relref "docs/support/support-request" >}}) is the recommended method. You receive an email acknowledgment for new requests and can reply by email or in the Portal. Use the Portal to check the status or close the request.
+- [Request support via the Portal]({{<relref "docs/support/support-request" >}}) is the recommended method. You receive an email acknowledgment with the subject `RE: <original subject>` for new requests and can reply by email or in the Portal. Use the Portal to check the status or close the request.
 - Email: support@trustgrid.io **not .com**
 - Phone: 888-308-8995 x2
 

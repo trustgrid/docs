@@ -35,7 +35,7 @@ Click **Create Request** to open the request form. Please provide as much detail
   {{</field>}}
   {{</fields>}}
 
-Click **Submit** to create the support request. It appears under **Open Support Requests** immediately. Trustgrid sends an acknowledgment to your Portal account email address with the details you submitted and a link to the request.
+Click **Submit** to create the support request. It appears under **Open Support Requests** immediately. Trustgrid sends an acknowledgment to your Portal account email address with the details you submitted and a link to the request. Look for the subject `RE: <original subject>` in your inbox.
 
 ## Reply to a Request
 
