@@ -208,7 +208,7 @@ See [Remote Registration]({{<relref "/tutorials/local-console-utility/remote-reg
 
 ## High Availability
 
-High availability for a Trustgrid cluster in AWS is achieved using one of two failover mechanisms. Either mechanism can support L3 or L4 traffic patterns.
+For L3 or L4 failover within an AWS VPC, use IP failover or route failover. For a gateway cluster connected to AWS Transit Gateway, use the TGW Connect tutorial below.
 
 - [IP Failover]({{<relref "ip-failover">}}) — Claims a secondary private IP on the active member's LAN ENI. Does not require route-table changes.
 - [Route Failover]({{<relref "route-failover">}}) — Updates AWS route-table entries to point overlay CIDRs at the active member's ENI.
@@ -217,3 +217,4 @@ High availability for a Trustgrid cluster in AWS is achieved using one of two fa
 
 - [HA L4 Cluster in AWS]({{<relref "l4-cluster">}}) — Using the cluster IP on L4 connectors and services so the cluster presents a stable IP across member failover.
 - [HA Wireguard Cluster]({{<relref "wireguard-cluster">}}) — Fronting Wireguard listeners with an AWS Network Load Balancer.
+- [AWS Transit Gateway Connect]({{<relref "tutorials/deployments/deploy-aws/tgw-connect">}}) connects an L3 gateway cluster to AWS Transit Gateway over GRE and BGP.
