@@ -35,12 +35,14 @@ Click **Create Request** to open the request form. Please provide as much detail
   {{</field>}}
   {{</fields>}}
 
-Click **Submit** to create the support request. It appears under **Open Support Requests** immediately.
+Click **Submit** to create the support request. It appears under **Open Support Requests** immediately. Trustgrid sends an acknowledgment to your Portal account email address with the details you submitted and a link to the request. Look for the subject `RE: <original subject>` in your inbox.
 
 ## Reply to a Request
 
 Select any request to open it. The conversation shows each message with its author and timestamp, along with status changes as they happen.
 
-Type in the reply box and click **Send** to respond. Your reply is attributed to your portal user account and goes to the support engineer working the request.
+Reply to the acknowledgment email or open the request in the Portal to reply. For older chat requests, reply from the Portal.
+
+To reply from the Portal, enter your message and click **Send**. For email requests, you can review and edit the **Cc** list. Separate multiple addresses with commas. If the recipients changed while you were writing, review the updated list and click **Send** again.
 
 Click **Mark Ticket Resolved** once the issue is addressed. The request moves to **Past Support Requests**.
