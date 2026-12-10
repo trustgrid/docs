@@ -19,7 +19,7 @@ flowchart LR
 ## Before you begin
 
 - [Deploy two Trustgrid appliance nodes in AWS]({{<relref "tutorials/deployments/deploy-aws">}}) and [configure them as an active/standby gateway cluster]({{<relref "docs/clusters">}}). Follow the AWS deployment guide for EC2 source/destination checks and cluster connectivity.
-- Use appliance software that supports GRE virtual-network attachments with NAT and a Portal that supports BGP VPN export match prefixes.
+- Use appliance software that supports GRE virtual-network attachments with NAT and a Portal that supports BGP VPN export match prefixes and cluster VPN attachments for member GRE tunnels.
 - Attach the gateway cluster to the Trustgrid virtual network that reaches the remote site. Verify the VPN route to the remote prefix and the return route before adding Connect. For that initial setup, see [Configure a Layer 3 VPN]({{<relref "tutorials/config-l3-vpn">}}).
 - Use distinct, non-overlapping CIDRs for application VPCs, transport VPCs, TGW addresses, and Trustgrid overlay addresses. Each Region needs its own application subnets and overlay NAT ranges.
 
@@ -65,30 +65,16 @@ On the Trustgrid cluster, open **Network** → **Interfaces**, select the LAN in
 
 ## 3. Configure GRE and VPN address translation
 
-1. On each node, go to **Network** → **Tunnels** and add a [GRE tunnel]({{<relref "docs/nodes/appliances/tunnels/gre">}}). Use the same interface name, such as `tgwc1`, on both cluster members so the shared virtual network attachment can refer to it. Use that member's **Interface IP** and outer TGW **Peer IP** from the table. Select the default VRF for this design. Use an MTU that fits the underlay after GRE encapsulation. For a 1500-byte IPv4 underlay with standard GRE headers, use 1476 or lower.
+1. On each node, go to **Network** → **Tunnels** and add an enabled [GRE tunnel]({{<relref "docs/nodes/appliances/tunnels/gre">}}). Use the same interface name, such as `tgwc1`, on both cluster members so the shared virtual network attachment can refer to it. Use that member's **Interface IP** and outer TGW **Peer IP** from the table. Select the default VRF for this design. Use an MTU that fits the underlay after GRE encapsulation. For a 1500-byte IPv4 underlay with standard GRE headers, use 1476 or lower.
 2. After the tunnel applies, verify that its GRE outer source is the member's private LAN IP. The node sets the source to the local IP of the interface selected by its routing table when it creates the tunnel. If the tunnel uses the WAN IP, apply the corrected LAN route, then recreate the tunnel so it uses the new source.
-3. Attach the GRE interface by name to the cluster's virtual network. On that attachment, add an [**Inside NAT**]({{<relref "docs/nodes/appliances/vpn/nats#inside-nats">}}) from the application subnet `10.60.0.0/24` to an overlay prefix such as `172.20.0.0/24`. Add an [**Outside NAT**]({{<relref "docs/nodes/appliances/vpn/nats#outside-nats">}}) for `172.21.0.0/24`. In this example, map it to the same CIDR so that the application uses the remote VPN addresses directly.
-4. Confirm that the virtual network's [access policy]({{<relref "docs/domain/virtual-networks/access-policy">}}) allows the required traffic and that the remote site has an overlay return route to `172.20.0.0/24` through the gateway cluster. If you use [VPN Dynamic Routing]({{<relref "docs/nodes/appliances/vpn/dynamic-routing">}}), configure shared imports and exports at cluster scope. Verify the effective policy on both members.
+3. On the cluster, go to **Network** → **VPN**, open the virtual network, and select **Address Translation**. Choose **Add** from the **Actions** menu. In **Network Interface**, select `tgwc1 (Tunnel)`. If the tunnel appears under **Unavailable member tunnels**, follow the message for the affected member, then reopen **Add Interface**.
+4. Configure address translation for the shared attachment.
 
-### Attach a member tunnel by API
+   - For the [inside NAT]({{<relref "docs/nodes/appliances/vpn/nats#inside-nats">}}), set **Local CIDR** to the application subnet `10.60.0.0/24` and **Virtual CIDR** to the overlay prefix `172.20.0.0/24`.
+   - For the [outside NAT]({{<relref "docs/nodes/appliances/vpn/nats#outside-nats">}}), set **Network Group** and **Local CIDR** to the remote VPN prefix `172.21.0.0/24`. This lets the application use the remote VPN addresses directly.
+   - Keep the default traffic matching mode, which denies traffic that does not match a NAT rule. Click **Save**. Verify that the cluster lists `tgwc1` as a tunnel and shows both NAT rules when you select it.
 
-The cluster's **Address Translation** interface picker reads the cluster configuration and skips tunnels defined on individual members. The Portal makes **Address Translation** read-only on clustered nodes. After attaching the virtual network to the cluster, use `POST /api/v2/cluster/{fqdn}/vpn/{networkName}/interface` to attach the member tunnel by name and add its NATs. Substitute your cluster name, network name, tunnel name, and CIDRs.
-
-```json
-{
-  "interfaceName": "tgwc1",
-  "insideNats": [
-    { "localCidr": "10.60.0.0/24", "networkCidr": "172.20.0.0/24" }
-  ],
-  "outsideNats": [
-    { "networkCidr": "172.21.0.0/24", "localCidr": "172.21.0.0/24" }
-  ],
-  "inDefaultRoute": false,
-  "outDefaultRoute": false
-}
-```
-
-Read back the saved attachment with `GET` on the same path and verify the tunnel and both NATs in each member's applied configuration. The cluster view may label a member-level tunnel **(DELETED INTERFACE)** if it cannot resolve the name. Use the applied member configuration to verify which tunnel the NAT uses. Send interface data to the dedicated interface endpoint. With request validation, top-level VPN create and update requests reject an `interfaces` field.
+5. Confirm that the virtual network's [access policy]({{<relref "docs/domain/virtual-networks/access-policy">}}) allows the required traffic and that the remote site has an overlay return route to `172.20.0.0/24` through the gateway cluster. If you use [VPN Dynamic Routing]({{<relref "docs/nodes/appliances/vpn/dynamic-routing">}}), configure shared imports and exports at cluster scope. Verify the effective policy on both members.
 
 Leave node-wide IP forwarding disabled for this NAT-based design. The GRE interface's VPN attachment handles matched traffic and sends translated replies back through the tunnel. The LAN interface routes provide underlay and node reachability. Changing the tunnel can interrupt traffic and BGP while the node recreates it.
 
