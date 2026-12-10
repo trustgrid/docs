@@ -6,6 +6,12 @@ date: 2026-12-04
 description: "December 2026 MCP Server Release Notes"
 ---
 
+## December 10, 2026 - Minor Release
+
+### OAuth Token Refresh
+
+Fixed an issue that could require MCP clients using HTTP Basic authentication to sign in again when their access token expired. These clients can now refresh their access tokens and stay connected.
+
 ## December 4, 2026 - Minor Release
 
 ### Node Utilization History
