@@ -1,7 +1,7 @@
 #!/bin/bash
 # Verify Hugo builds successfully after file changes.
 # Used as a Claude Code PostToolUse hook for Edit/Write/MultiEdit operations.
-# On failure, automatically reverts the file to its pre-edit state.
+# On a failed Hugo build, automatically reverts the file to its pre-edit state.
 
 set -uo pipefail
 
@@ -57,9 +57,29 @@ revert_file() {
 }
 
 # --- Hugo build verification ---
-OUTPUT=$(hugo --renderToMemory --source "$CLAUDE_PROJECT_DIR" 2>&1)
+HUGO=$(type -P hugo)
+if [[ -z "$HUGO" ]]; then
+  # Claude Code can start without the user's Nix profile on PATH.
+  NIX_PROFILE_BIN="/etc/profiles/per-user/$(id -un)/bin"
+  HUGO="$NIX_PROFILE_BIN/hugo"
+  export PATH="$PATH:$NIX_PROFILE_BIN"
+fi
 
-if [[ $? -ne 0 ]]; then
+if [[ ! -f "$HUGO" || ! -x "$HUGO" ]]; then
+  echo "Hugo build check skipped: Hugo was not found on PATH or in the Nix user profile." >&2
+  exit 2
+fi
+
+OUTPUT=$("$HUGO" --renderToMemory --source "$CLAUDE_PROJECT_DIR" 2>&1)
+STATUS=$?
+
+if [[ "$STATUS" -eq 126 || "$STATUS" -eq 127 ]]; then
+  echo "Hugo build check skipped: unable to run $HUGO." >&2
+  echo "$OUTPUT" >&2
+  exit 2
+fi
+
+if [[ "$STATUS" -ne 0 ]]; then
   echo "Hugo build FAILED after editing: $FILE_PATH" >&2
   echo "" >&2
   echo "$OUTPUT" | grep -i -E '(error|ERROR|fatal|FATAL)' >&2
