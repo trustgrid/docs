@@ -60,7 +60,9 @@ revert_file() {
 HUGO=$(type -P hugo)
 if [[ -z "$HUGO" ]]; then
   # Claude Code can start without the user's Nix profile on PATH.
-  HUGO="/etc/profiles/per-user/$(id -un)/bin/hugo"
+  NIX_PROFILE_BIN="/etc/profiles/per-user/$(id -un)/bin"
+  HUGO="$NIX_PROFILE_BIN/hugo"
+  export PATH="$PATH:$NIX_PROFILE_BIN"
 fi
 
 if [[ ! -f "$HUGO" || ! -x "$HUGO" ]]; then
